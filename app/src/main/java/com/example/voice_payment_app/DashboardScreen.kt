@@ -39,10 +39,8 @@ import java.util.Calendar
 @Composable
 fun DashboardScreen(navController: NavController, tts: TextToSpeech,  isTTSReady: Boolean, firstname: String?, pinCode: String?) {
     //logic
-
     var isSpeaking by remember { mutableStateOf(false) }
     val firstName = firstname
-    val pinCode = pinCode
 
     fun getGreeting(): String {
         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
@@ -84,9 +82,9 @@ fun DashboardScreen(navController: NavController, tts: TextToSpeech,  isTTSReady
     var accountNo by remember { mutableStateOf("") }
     var transferAmount by remember { mutableStateOf("") }
 
-    //account no, say back name and bank, then ask to add a note
-    //amount to send with remark - with remark not over
-    // summary talkback - notification with balance
+//    account no, say back name and bank, then ask to add a note
+//    amount to send with remark - with remark not over
+//     summary talkback - notification with balance
 
     speechHelper.onResult = { text ->
         spokenText = text
@@ -99,7 +97,7 @@ fun DashboardScreen(navController: NavController, tts: TextToSpeech,  isTTSReady
                     isSpeaking = true
                 }
                 else if (text.contains("two", ignoreCase = true) || text.contains("2")) {
-                    tts.speak("Your account balance is five thousand naira", TextToSpeech.QUEUE_FLUSH, null, "case_12")
+                    tts.speak("Your account balance is one hundred and fifty dollars.", TextToSpeech.QUEUE_FLUSH, null, "case_12")
                     currentStep = 9
                     isSpeaking = true
                 } else {
@@ -114,7 +112,7 @@ fun DashboardScreen(navController: NavController, tts: TextToSpeech,  isTTSReady
                     tts.speak("Recipient's Account Number must be ten digits, Please repeat again", TextToSpeech.QUEUE_FLUSH, null, "case_2")
                     isSpeaking = true
                 } else {
-                    tts.speak("We found the bank name GTBank and the account name Joshua Martins matching the account number you provided. Is this correct? Say 1 for Yes or 2 for No", TextToSpeech.QUEUE_FLUSH, null, "case_3")
+                    tts.speak("We found the bank name Liberty Bank and the account name Joshua Martins matching the account number you provided. Is this correct? Say 1 for Yes or 2 for No", TextToSpeech.QUEUE_FLUSH, null, "case_3")
                     currentStep = 3
                     isSpeaking = true
                 }
@@ -139,30 +137,30 @@ fun DashboardScreen(navController: NavController, tts: TextToSpeech,  isTTSReady
                     isSpeaking = true
                 }
                 else if (text.contains("two", ignoreCase = true) || text.contains("2")) {
-                    tts.speak("How much would you like to send? Remember, you can only transfer up to five thousand naira per day.", TextToSpeech.QUEUE_FLUSH, null, "case_6")
+                    tts.speak("How much would you like to send? Remember, you can only transfer up to fifty dollars per day.", TextToSpeech.QUEUE_FLUSH, null, "case_6")
                     currentStep = 6
                     isSpeaking = true
                 }
             }
             5 -> {
-                tts.speak("How much would you like to send? Remember, you can only transfer up to five thousand naira per day.", TextToSpeech.QUEUE_FLUSH, null, "case_6")
+                tts.speak("How much would you like to send? Remember, you can only transfer up fifty dollars per day.", TextToSpeech.QUEUE_FLUSH, null, "case_6")
                 currentStep = 6
                 isSpeaking = true
             }
             6 -> {
                 transferAmount = text
-                val cleanText = transferAmount.replace(",", "").replace("naira", "", ignoreCase = true).trim()
+                val cleanText = transferAmount.replace(",", "").replace("dollar", "", ignoreCase = true).trim()
                 val amount = cleanText.toIntOrNull() ?: 0
 
-                if (amount > 5000){
-                    tts.speak("Transfer Amount cannot be greater than five thousand naira. Please say an amount between a hundred and five thousand naira ", TextToSpeech.QUEUE_FLUSH, null, "case_6")
+                if (amount > 50){
+                    tts.speak("Transfer Amount cannot be greater than fifty dollars. Please say an amount between one and fifty dollars", TextToSpeech.QUEUE_FLUSH, null, "case_6")
                     isSpeaking = true
-                }  else if (amount < 50){
-                    tts.speak("Transfer Amount cannot be below than a hundred naira. Please say an amount between a hundred and five thousand naira ", TextToSpeech.QUEUE_FLUSH, null, "case_6")
+                }  else if (amount < 1){
+                    tts.speak("Transfer Amount cannot be below one dollar. Please say an amount between one and fifty dollars", TextToSpeech.QUEUE_FLUSH, null, "case_6")
                     isSpeaking = true
                 }
                 else {
-                    tts.speak("Are you sure you want to transfer $transferAmount naira to Joshua Martins? Say 1 for Yes or 2 for No. ", TextToSpeech.QUEUE_FLUSH, null, "case_7")
+                    tts.speak("Are you sure you want to transfer $transferAmount dollar to Joshua Martins? Say 1 for Yes or 2 for No. ", TextToSpeech.QUEUE_FLUSH, null, "case_7")
                     currentStep = 7
                     isSpeaking = true
                 }
@@ -216,7 +214,7 @@ fun DashboardScreen(navController: NavController, tts: TextToSpeech,  isTTSReady
                                 activity = activity,
                                 onSuccess = {
                                     authenticationResult = "Authentication Succeeded!"
-                                    tts.speak("You have successfully transferred $transferAmount naira to Joshua Martins, Do you want to do anything else? Say 1 for Yes or 2 for No.", TextToSpeech.QUEUE_FLUSH, null, "case_9")
+                                    tts.speak("You have successfully transferred $transferAmount dollar to Joshua Martins, Do you want to do anything else? Say 1 for Yes or 2 for No.", TextToSpeech.QUEUE_FLUSH, null, "case_9")
                                 },
                                 onFailure = {
                                     authenticationResult = "Authentication Failed!"
@@ -259,11 +257,11 @@ fun DashboardScreen(navController: NavController, tts: TextToSpeech,  isTTSReady
             horizontalArrangement = Arrangement.End
         ) {
             Image(
-                painter = painterResource(id = R.drawable.gt_bank_logo),
-                contentDescription = "GT Bank Logo",
+                painter = painterResource(id = R.drawable.logo),
+                contentDescription = "Voice Pay Logo",
                 modifier = Modifier
-                    .size(80.dp)
-                    .padding(16.dp)
+                    .size(150.dp)
+                    .padding(10.dp)
             )
         }
         Column(

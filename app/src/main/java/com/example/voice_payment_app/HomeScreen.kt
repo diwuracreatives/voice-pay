@@ -48,7 +48,7 @@ fun HomeScreen(navController: NavController, tts: TextToSpeech,  isTTSReady: Boo
                 }
             })
 
-            tts.speak("Hello, Welcome to GT Voice Banking App", TextToSpeech.QUEUE_FLUSH, null, "ScreenText")
+            tts.speak("Hello, Welcome to Voice Pay App", TextToSpeech.QUEUE_FLUSH, null, "ScreenText")
         }
     }
 
@@ -86,11 +86,11 @@ fun HomeScreen(navController: NavController, tts: TextToSpeech,  isTTSReady: Boo
             horizontalArrangement = Arrangement.End
         ) {
             Image(
-                painter = painterResource(id = R.drawable.gt_bank_logo),
-                contentDescription = "GT Bank Logo",
+                painter = painterResource(id = R.drawable.logo),
+                contentDescription = "Voice Pay Logo",
                 modifier = Modifier
-                    .size(80.dp)
-                    .padding(16.dp)
+                    .size(150.dp)
+                    .padding(10.dp)
             )
         }
         Column(
@@ -100,7 +100,7 @@ fun HomeScreen(navController: NavController, tts: TextToSpeech,  isTTSReady: Boo
         ) {
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Welcome to GTBank Voice Banking",
+                text = "Welcome to Voice Pay App",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = Color.Black,

@@ -12,7 +12,7 @@ class SpeechHelper(private val context: Context) {
     private var speechRecognizer: SpeechRecognizer? = null
     private var recognizerIntent: Intent? = null
     var onResult: ((String) -> Unit)? = null
-    var onListeningStateChanged: ((Boolean) -> Unit)? = null // Callback for state
+    var onListeningStateChanged: ((Boolean) -> Unit)? = null
 
     private var isListening = false
 

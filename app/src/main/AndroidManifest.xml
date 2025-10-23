@@ -7,9 +7,9 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/gtbank_logo"
+        android:icon="@mipmap/voice_pay_logo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/gtbank_logo_round"
+        android:roundIcon="@mipmap/voice_pay_logo_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Voicepaymentapp">
         <activity

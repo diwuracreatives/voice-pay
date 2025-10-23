@@ -96,7 +96,7 @@ fun LoginScreen(navController: NavController, tts: TextToSpeech,  isTTSReady: Bo
         isListening = state
     }
 
-    val activity = context as? FragmentActivity // Safe cast
+    val activity = context as? FragmentActivity
     var authenticationResult by remember { mutableStateOf("Not Authenticated") }
 
     tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
@@ -147,9 +147,6 @@ fun LoginScreen(navController: NavController, tts: TextToSpeech,  isTTSReady: Bo
     })
 
 
-
-
-    //design
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -162,11 +159,11 @@ fun LoginScreen(navController: NavController, tts: TextToSpeech,  isTTSReady: Bo
             horizontalArrangement = Arrangement.End
         ) {
             Image(
-                painter = painterResource(id = R.drawable.gt_bank_logo),
-                contentDescription = "GT Bank Logo",
+                painter = painterResource(id = R.drawable.logo),
+                contentDescription = "Voice Pay Logo",
                 modifier = Modifier
-                    .size(80.dp)
-                    .padding(16.dp)
+                    .size(150.dp)
+                    .padding(10.dp)
             )
         }
         Column(

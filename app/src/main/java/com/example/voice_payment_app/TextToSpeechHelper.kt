@@ -38,21 +38,21 @@ class TextToSpeechHelper(private val context: Context) {
                     textToSpeech?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                         override fun onStart(utteranceId: String?) {
                             currentlySpeaking = true
-                            onSpeakingStateChanged?.invoke(true) // Add this line
+                            onSpeakingStateChanged?.invoke(true)
                             onSpeechStarted?.invoke()
                             Log.d("TTS", "Speech started")
                         }
 
                         override fun onDone(utteranceId: String?) {
                             currentlySpeaking = false
-                            onSpeakingStateChanged?.invoke(false) // Add this line
+                            onSpeakingStateChanged?.invoke(false)
                             onSpeechStopped?.invoke()
                             Log.d("TTS", "Speech stopped (finished)")
                         }
 
                         override fun onError(utteranceId: String?) {
                             currentlySpeaking = false
-                            onSpeakingStateChanged?.invoke(false) // Add this line
+                            onSpeakingStateChanged?.invoke(false)
                             onSpeechError?.invoke("Speech error occurred")
                             Log.e("TTS", "Speech error")
                         }
@@ -92,7 +92,7 @@ class TextToSpeechHelper(private val context: Context) {
     fun stopSpeaking() {
         textToSpeech?.stop()
         currentlySpeaking = false
-        onSpeakingStateChanged?.invoke(false) // Add this line
+        onSpeakingStateChanged?.invoke(false)
         onSpeechStopped?.invoke()
         Log.d("TTS", "Speech stopped (manually)")
     }
